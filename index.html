@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sasith & Upamali · Wedding Invitation · 30 April 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F5F0EA;
+  --gold: #C8A96E;
+  --gold-dark: #8A6520;
+  --gold-mid: #B8922A;
+  --gold-light: #E8D5A3;
+  --text-dark: #3A2E22;
+  --text-mid: #6B5840;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── PETAL CANVAS ── */
+#petal-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── MUTE BUTTON ── */
+#mute-btn {
+  display: none;
+  position: fixed; top: 16px; right: 16px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: rgba(245,240,234,0.93);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  align-items: center; justify-content: center;
+  z-index: 1000;
+  padding: 0;
+}
+#mute-btn svg { width: 22px; height: 22px; fill: var(--gold-dark); }
+
+/* ── SKIP BUTTON  (shown only on scenes 2–7) ── */
+#skip-btn {
+  display: none;
+  position: fixed; bottom: 22px; right: 16px;
+  padding: 9px 20px;
+  border: 1.5px solid var(--gold);
+  background: rgba(245,240,234,0.93);
+  backdrop-filter: blur(4px);
+  border-radius: 22px;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  color: var(--gold-dark);
+  cursor: pointer;
+  z-index: 1000;
+  animation: skipGlow 2.5s ease-in-out infinite;
+}
+@keyframes skipGlow {
+  0%,100% { box-shadow: 0 0 6px rgba(200,169,110,0.15); }
+  50%      { box-shadow: 0 0 18px rgba(200,169,110,0.50); }
+}
+
+/* ── SCENES ── */
+.scene {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 28px 20px;
+  background: var(--cream);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+  overflow: hidden;
+}
+.scene.active { opacity: 1; pointer-events: all; }
+
+/* ── FLOWER BORDER ── */
+.flower-border {
+  position: absolute; inset: 0;
+  background-image: url('Boarder.png');
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+  z-index: 0;
+}
+.scene-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  width: 100%; max-width: 480px;
+  text-align: center;
+}
+
+/* ── STAGGER ANIMATIONS ── */
+.el {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.6s ease, transform 1.6s ease;
+}
+.el.in  { opacity: 1; transform: translateY(0); }
+.el.out { opacity: 0; transform: translateY(-10px);
+          transition: opacity 0.85s ease, transform 0.85s ease; }
+
+/* ── SHARED ── */
+.divider {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 13px auto;
+}
+.ornament { color: var(--gold-mid); font-size: 1rem; letter-spacing: 0.3em; }
+.label {
+  font-family: 'Cinzel', serif; font-weight: 600;
+  font-size: 0.68rem; letter-spacing: 0.45em; color: var(--gold-mid);
+}
+
+/* ════════════ SCENE 1 — SAVE THE DATE ════════════ */
+#s1-heading {
+  font-family: 'Cinzel', serif; font-weight: 400;
+  font-size: 1.7rem; letter-spacing: 0.14em; color: var(--text-dark); margin-top: 10px;
+}
+#s1-date {
+  font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  font-size: 1.2rem; letter-spacing: 0.32em; color: var(--gold-mid);
+}
+#s1-names {
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+  font-size: 3.6rem; color: var(--gold-dark); line-height: 1.1;
+}
+#s1-venue {
+  font-family: 'Cinzel', serif; font-weight: 500;
+  font-size: 0.7rem; letter-spacing: 0.22em; color: var(--text-mid); margin-top: 10px;
+}
+#tap-btn {
+  font-family: 'Cinzel', serif; font-weight: 600;
+  font-size: 0.7rem; letter-spacing: 0.38em; color: var(--gold-dark);
+  border: 1.5px solid var(--gold); padding: 11px 30px; margin-top: 14px;
+  background: transparent; cursor: pointer;
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 6px rgba(200,169,110,0.15); }
+  50%      { box-shadow: 0 0 24px rgba(200,169,110,0.55); }
+}
+
+/* ════════════ SCENE 2 — COUPLE PHOTO ════════════ */
+#couple-img {
+  width: 195px; height: 258px; border-radius: 4px;
+  border: 2px solid var(--gold); box-shadow: 0 14px 44px rgba(0,0,0,0.14);
+  object-fit: cover; object-position: center top; margin: 14px 0;
+}
+#s2-names {
+  font-family: 'Great Vibes', cursive; font-size: 3rem;
+  color: var(--gold-dark); margin-top: 10px;
+}
+#s2-tagline {
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+  font-size: 1.2rem; letter-spacing: 0.06em; color: var(--text-mid);
+}
+
+/* ════════════ SCENE 3 — GALLERY HORIZONTAL SLIDESHOW ════════════ */
+#gallery-stage {
+  position: relative;
+  width: 100%; max-width: 320px; height: 260px;
+  margin: 14px auto 0;
+  overflow: hidden; border-radius: 4px;
+}
+.gallery-slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  border-radius: 4px;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+  opacity: 0;
+  transform: translateX(100%);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+/* active = fully visible, centred */
+.gallery-slide.gs-active {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* exit = slide out to the left */
+.gallery-slide.gs-exit {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+/* dot indicators */
+#gallery-dots {
+  display: flex; gap: 8px; justify-content: center; margin-top: 12px;
+}
+.g-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold-light); transition: background 0.4s;
+}
+.g-dot.active { background: var(--gold-mid); }
+
+/* ════════════ SCENE 4 — LOVE MESSAGE ════════════ */
+.love-msg {
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+  font-size: 1.15rem; line-height: 1.95; color: var(--text-dark);
+  max-width: 310px; margin: 0 auto;
+}
+
+/* ════════════ SCENE 5 — DATE · TIME · VENUE ════════════ */
+.micro-label {
+  font-family: 'Cinzel', serif; font-weight: 600;
+  font-size: 0.62rem; letter-spacing: 0.42em; color: var(--text-dark); margin-bottom: 4px;
+}
+.dtv-value {
+  font-family: 'Cinzel', serif; font-weight: 400;
+  font-size: 1.6rem; letter-spacing: 0.22em; color: var(--gold-mid); line-height: 1.1;
+}
+.dtv-sub {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1rem; letter-spacing: 0.05em; color: var(--gold-mid); margin-top: 3px;
+}
+.venue-name {
+  font-family: 'Cinzel', serif; font-weight: 500;
+  font-size: 1.15rem; letter-spacing: 0.12em; color: var(--gold-dark); line-height: 1.3;
+}
+.venue-loc {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1rem; letter-spacing: 0.05em; color: var(--text-mid); margin-top: 3px;
+}
+
+/* ════════════ SCENE 6 — SCHEDULE ════════════ */
+#schedule-table { width: 295px; margin: 10px auto 0; }
+.sched-row {
+  display: flex; align-items: center; padding: 11px 0;
+  border-bottom: 1px solid rgba(200,169,110,0.22); gap: 14px; text-align: left;
+}
+.sched-row:last-child { border-bottom: none; }
+.sched-time {
+  font-family: 'Cinzel', serif; font-weight: 600;
+  font-size: 0.82rem; letter-spacing: 0.06em; color: var(--gold-mid); min-width: 62px;
+}
+.sched-event {
+  font-family: 'Cormorant Garamond', serif; font-weight: 500;
+  font-size: 1.08rem; color: var(--text-dark);
+}
+
+/* ════════════ SCENE 7 — JOIN US ════════════ */
+#join-line1 {
+  font-family: 'Cinzel', serif; font-weight: 500;
+  font-size: 1rem; letter-spacing: 0.12em; color: var(--text-dark); margin: 10px 0;
+}
+#join-line2 {
+  font-family: 'Great Vibes', cursive; font-size: 2.7rem;
+  color: var(--gold-dark); margin: 4px 0;
+}
+
+/* ════════════ SCENE 8 — COUNTDOWN · MAP · RSVP ════════════ */
+#monogram {
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600;
+  font-size: 0.68rem; letter-spacing: 0.45em; color: var(--text-dark); margin: 8px 0 12px;
+}
+#countdown-label {
+  font-family: 'Cinzel', serif; font-weight: 600;
+  font-size: 0.68rem; letter-spacing: 0.45em; color: var(--gold-mid); margin: 8px 0 12px;
+}
+#countdown-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
+.cd-unit { display: flex; flex-direction: column; align-items: center; min-width: 54px; }
+.cd-num {
+  font-family: 'Cinzel', serif; font-weight: 600; font-size: 1.9rem; color: var(--text-dark);
+  border-bottom: 1.5px solid var(--gold-light); line-height: 1.2;
+  padding-bottom: 2px; min-width: 54px; text-align: center;
+}
+.cd-sub {
+  font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.5rem;
+  letter-spacing: 0.3em; color: var(--gold-mid); margin-top: 4px; text-transform: uppercase;
+}
+#map-btn {
+  font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.66rem;
+  letter-spacing: 0.28em; color: var(--gold-dark);
+  border: 1.5px solid var(--gold); padding: 10px 24px;
+  background: transparent; cursor: pointer;
+  text-decoration: none; display: inline-block; margin-bottom: 16px;
+}
+#rsvp-label {
+  font-family: 'Cinzel', serif; font-weight: 500; font-size: 0.62rem;
+  letter-spacing: 0.35em; color: var(--gold-mid); margin-bottom: 8px;
+}
+#rsvp-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; max-width: 280px; border-radius: 28px;
+  background: linear-gradient(135deg, #25D366, #1DA851);
+  color: white; font-family: 'Cinzel', serif; font-weight: 600;
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  padding: 13px 28px; text-decoration: none;
+  box-shadow: 0 4px 18px rgba(37,211,102,0.32);
+  cursor: pointer; border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#rsvp-btn:active { transform: scale(0.97); box-shadow: 0 2px 10px rgba(37,211,102,0.2); }
+#rsvp-btn svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<canvas id="petal-canvas"></canvas>
+
+<!-- MUTE -->
+<button id="mute-btn" aria-label="Toggle music" onclick="toggleMute()">
+  <svg id="icon-on"  viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+  <svg id="icon-off" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+</button>
+
+<!-- SKIP — visible on scenes 2-7 only, hidden on 1 and 8 -->
+<button id="skip-btn" onclick="skipToLast()">SKIP ⟶</button>
+
+<audio id="bgm" loop src="wedding-music.mp3" preload="auto"></audio>
+
+<!-- ══════ SCENE 1 · SAVE THE DATE  (no flower border, no skip) ══════ -->
+<div class="scene active" id="scene-1">
+  <div class="scene-content">
+    <span class="el label">✦ S A V E &nbsp; T H E &nbsp; D A T E ✦</span>
+    <h1 class="el" id="s1-heading">MARK THE MOMENT</h1>
+    <div class="el divider"></div>
+    <p class="el" id="s1-date">30 · 04 · 2026</p>
+    <p class="el" id="s1-names">Sasith &amp; Upamali</p>
+    <p class="el" id="s1-venue">MALIMA WELIGAMA BAY VILLAS &nbsp;·&nbsp; 6 : 30 PM</p>
+    <button class="el" id="tap-btn" onclick="openInvitation()">✦ TAP TO OPEN ✦</button>
+  </div>
+</div>
+
+<!-- ══════ SCENE 2 · COUPLE PHOTO  (no flower border) ══════ -->
+<div class="scene" id="scene-2">
+  <div class="scene-content">
+    <span class="el label">✦ T O G E T H E R &nbsp; W I T H &nbsp; T H E I R &nbsp; F A M I L I E S ✦</span>
+    <div class="el divider"></div>
+    <img class="el" id="couple-img" src="Couple_photo.jpg" alt="Sasith & Upamali">
+    <p class="el" id="s2-names">Sasith &amp; Upamali</p>
+    <p class="el" id="s2-tagline">are getting married</p>
+  </div>
+</div>
+
+<!-- ══════ SCENE 3 · OUR STORY — HORIZONTAL SLIDESHOW  (no flower border) ══════ -->
+<div class="scene" id="scene-3">
+  <div class="scene-content">
+    <span class="el label">✦ O U R &nbsp; S T O R Y ✦</span>
+    <div id="gallery-stage">
+      <img class="gallery-slide" id="gslide-0" src="Gallery_image_1.jpg" alt="Our story 1">
+      <img class="gallery-slide" id="gslide-1" src="Gallery_image_2.jpg" alt="Our story 2">
+      <img class="gallery-slide" id="gslide-2" src="Gallery_image_3.jpg" alt="Our story 3">
+    </div>
+    <div id="gallery-dots">
+      <div class="g-dot" id="dot-0"></div>
+      <div class="g-dot" id="dot-1"></div>
+      <div class="g-dot" id="dot-2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ SCENE 4 · LOVE MESSAGE  (flower border) ══════ -->
+<div class="scene" id="scene-4">
+  <div class="flower-border"></div>
+  <div class="scene-content">
+    <span class="el ornament">✦ ✦ ✦</span>
+    <div class="el divider"></div>
+    <p class="el love-msg">With hearts full of love and happiness, we are delighted to announce our wedding.</p>
+    <p class="el love-msg" style="margin-top:6px;">We would be honoured to have you join us as we celebrate this precious milestone.</p>
+    <p class="el love-msg" style="margin-top:6px;">Your presence will make our day truly complete.</p>
+    <div class="el divider"></div>
+    <span class="el ornament">✦ ✦ ✦</span>
+  </div>
+</div>
+
+<!-- ══════ SCENE 5 · DATE · TIME · VENUE  (flower border) ══════ -->
+<div class="scene" id="scene-5">
+  <div class="flower-border"></div>
+  <div class="scene-content">
+    <p class="el micro-label">D A T E</p>
+    <p class="el dtv-value">30 · 04 · 2026</p>
+    <p class="el dtv-sub">Thursday</p>
+    <div class="el divider"></div>
+    <p class="el micro-label">T I M E</p>
+    <p class="el dtv-value">6 : 30 PM</p>
+    <div class="el divider"></div>
+    <p class="el micro-label">V E N U E</p>
+    <p class="el venue-name">Malima Weligama Bay Villas</p>
+    <p class="el venue-loc">Weligama, Sri Lanka</p>
+  </div>
+</div>
+
+<!-- ══════ SCENE 6 · EVENT SCHEDULE  (flower border) ══════ -->
+<div class="scene" id="scene-6">
+  <div class="flower-border"></div>
+  <div class="scene-content">
+    <span class="el label">✦ E V E N T &nbsp; S C H E D U L E ✦</span>
+    <div class="el divider"></div>
+    <div id="schedule-table">
+      <div class="el sched-row"><span class="sched-time">6:30 PM</span><span class="sched-event">Welcome Reception</span></div>
+      <div class="el sched-row"><span class="sched-time">6:45 PM</span><span class="sched-event">Wedding Registration</span></div>
+      <div class="el sched-row"><span class="sched-time">7:15 PM</span><span class="sched-event">Cake Cutting Ceremony</span></div>
+      <div class="el sched-row"><span class="sched-time">8:00 PM</span><span class="sched-event">Dinner Reception</span></div>
+      <div class="el sched-row"><span class="sched-time">9:00 PM</span><span class="sched-event">Dance floor opens</span></div>
+      <div class="el sched-row"><span class="sched-time">10:00 PM</span><span class="sched-event">Sky lantern release</span></div>
+      <div class="el sched-row"><span class="sched-time">10:48 PM</span><span class="sched-event">Grand exit</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ SCENE 7 · JOIN US  (flower border) ══════ -->
+<div class="scene" id="scene-7">
+  <div class="flower-border"></div>
+  <div class="scene-content">
+    <span class="el ornament">✦ ✦ ✦</span>
+    <div class="el divider"></div>
+    <p class="el" id="join-line1">Join with us to celebrate</p>
+    <p class="el" id="join-line2">our special moment</p>
+    <div class="el divider"></div>
+    <span class="el ornament">✦ ✦ ✦</span>
+  </div>
+</div>
+
+<!-- ══════ SCENE 8 · COUNTDOWN · MAP · RSVP  (flower border, NO skip, no auto-advance) ══════ -->
+<div class="scene" id="scene-8">
+  <div class="flower-border"></div>
+  <div class="scene-content">
+    <p class="el" id="monogram">S &amp; U</p>
+    <div class="el divider"></div>
+    <p class="el" id="countdown-label">✦ C O U N T D O W N ✦</p>
+    <div class="el" id="countdown-row">
+      <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-sub">Days</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-sub">Hours</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-mins">00</span><span class="cd-sub">Mins</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-secs">00</span><span class="cd-sub">Secs</span></div>
+    </div>
+    <a class="el" id="map-btn" href="https://maps.google.com/?q=Malima+Weligama+Bay+Villas+Sri+Lanka" target="_blank">📍 VIEW LOCATION</a>
+    <div class="el divider"></div>
+    <p class="el" id="rsvp-label">K I N D L Y &nbsp; R S V P &nbsp; B Y &nbsp; 1 &nbsp; A P R I L &nbsp; 2 0 2 6</p>
+    <a class="el" id="rsvp-btn" href="https://wa.me/?text=Dear%20Sasith%20%26%20Upamali%2C%20congratulations%20on%20your%20upcoming%20wedding!%20I%20am%20delighted%20to%20attend%20your%20special%20celebration%20on%2030%20April%202026.%20Warm%20wishes!" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.885 3.488"/></svg>
+      RSVP VIA WHATSAPP
+    </a>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CONSTANTS
+═══════════════════════════════════════════ */
+const TOTAL    = 8;
+const HOLD_MS  = 8800;   // ms each scene stays before auto-advancing
+const GAP_MS   = 950;    // cross-fade transition gap
+// Scenes with NO auto-advance (wait for user action or skip)
+const NO_AUTO  = new Set([1, 8]);
+// Skip button visible only on these scenes
+const SKIP_ON  = new Set([2, 3, 4, 5, 6, 7]);
+
+let current       = 1;
+let autoTimer     = null;
+let transitioning = false;
+let opened        = false;
+
+/* ═══════════════════════════════════════════
+   STAGGER HELPERS
+═══════════════════════════════════════════ */
+function staggerIn(el) {
+  el.querySelectorAll('.el').forEach((e, i) => {
+    e.classList.remove('out');
+    setTimeout(() => e.classList.add('in'), 200 + i * 270);
+  });
+}
+function staggerOut(el) {
+  el.querySelectorAll('.el').forEach(e => { e.classList.remove('in'); e.classList.add('out'); });
+}
+function resetEls(el) {
+  el.querySelectorAll('.el').forEach(e => e.classList.remove('in','out'));
+}
+
+/* ═══════════════════════════════════════════
+   GALLERY HORIZONTAL SLIDESHOW
+   One image at a time; slides in from the right,
+   holds for GAL_HOLD ms, then exits left while next enters right.
+═══════════════════════════════════════════ */
+let galIdx   = 0;
+let galTimer = null;
+const GAL_HOLD   = 2500;  // ms each image is fully shown
+const GAL_TRANS  = 750;   // must match CSS transition duration
+
+const slides = () => Array.from(document.querySelectorAll('.gallery-slide'));
+const dots   = () => Array.from(document.querySelectorAll('.g-dot'));
+
+function galReset() {
+  slides().forEach(s => {
+    s.style.transition = 'none';
+    s.classList.remove('gs-active', 'gs-exit');
+    s.style.transform  = 'translateX(100%)';
+    s.style.opacity    = '0';
+  });
+  dots().forEach(d => d.classList.remove('active'));
+}
+
+function galShowIdx(idx) {
+  const ss = slides();
+  const dd = dots();
+
+  // Exit current
+  const cur = ss[galIdx];
+  cur.classList.remove('gs-active');
+  cur.classList.add('gs-exit');
+
+  // Prepare incoming (starts off-right, no transition)
+  const nxt = ss[idx];
+  nxt.style.transition = 'none';
+  nxt.classList.remove('gs-exit');
+  nxt.style.transform  = 'translateX(100%)';
+  nxt.style.opacity    = '0';
+
+  // Trigger slide-in on next frame
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    nxt.style.transition = '';
+    nxt.classList.add('gs-active');
+  }));
+
+  // Update dots
+  dd.forEach((d, i) => d.classList.toggle('active', i === idx));
+  galIdx = idx;
+}
+
+function startGallery() {
+  stopGallery();
+  galIdx = 0;
+  galReset();
+
+  const ss = slides();
+  // Slide in first image
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    ss[0].style.transition = '';
+    ss[0].classList.add('gs-active');
+    dots()[0].classList.add('active');
+  }));
+
+  // Advance to next image every (GAL_HOLD + GAL_TRANS) ms
+  let step = 1;
+  galTimer = setInterval(() => {
+    galShowIdx(step % 3);
+    step++;
+  }, GAL_HOLD + GAL_TRANS);
+}
+
+function stopGallery() {
+  clearInterval(galTimer);
+  galTimer = null;
+}
+
+/* ═══════════════════════════════════════════
+   SCENE NAVIGATION
+═══════════════════════════════════════════ */
+function goTo(n) {
+  if (transitioning || n === current) return;
+  transitioning = true;
+  clearTimeout(autoTimer);
+
+  const from = document.getElementById(`scene-${current}`);
+  const to   = document.getElementById(`scene-${n}`);
+
+  // Leave gallery
+  if (current === 3) stopGallery();
+
+  staggerOut(from);
+
+  setTimeout(() => {
+    from.classList.remove('active');
+    resetEls(from);
+
+    current = n;
+    to.classList.add('active');
+    staggerIn(to);
+
+    // Enter gallery
+    if (n === 3) startGallery();
+
+    // Skip button visibility
+    document.getElementById('skip-btn').style.display = SKIP_ON.has(n) ? 'block' : 'none';
+
+    transitioning = false;
+
+    // Schedule auto-advance
+    if (!NO_AUTO.has(n)) {
+      autoTimer = setTimeout(() => goTo(n < TOTAL ? n + 1 : 2), HOLD_MS);
+    }
+  }, GAP_MS);
+}
+
+/* Tap ✦ TAP TO OPEN ✦ on Scene 1 */
+function openInvitation() {
+  if (opened) return;
+  opened = true;
+  document.getElementById('bgm').play().catch(() => {});
+  document.getElementById('mute-btn').style.display = 'flex';
+  goTo(2);
+}
+
+/* Skip button → jump straight to Scene 8 */
+function skipToLast() { goTo(8); }
+
+/* ═══════════════════════════════════════════
+   MUTE TOGGLE
+═══════════════════════════════════════════ */
+let muted = false;
+function toggleMute() {
+  muted = !muted;
+  document.getElementById('bgm').muted = muted;
+  document.getElementById('icon-on').style.display  = muted ? 'none'  : 'block';
+  document.getElementById('icon-off').style.display = muted ? 'block' : 'none';
+}
+
+/* ═══════════════════════════════════════════
+   COUNTDOWN
+═══════════════════════════════════════════ */
+function tick() {
+  let d = Math.max(0, new Date('2026-04-30T19:00:00').getTime() - Date.now());
+  const days  = Math.floor(d / 86400000); d -= days  * 86400000;
+  const hours = Math.floor(d / 3600000);  d -= hours * 3600000;
+  const mins  = Math.floor(d / 60000);    d -= mins  * 60000;
+  const secs  = Math.floor(d / 1000);
+  document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+/* ═══════════════════════════════════════════
+   BOOT — stagger scene 1 on load
+═══════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  staggerIn(document.getElementById('scene-1'));
+});
+
+/* ═══════════════════════════════════════════
+   SAKURA PETALS
+═══════════════════════════════════════════ */
+(function() {
+  const cv = document.getElementById('petal-canvas');
+  const cx = cv.getContext('2d');
+  let W, H;
+  const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  addEventListener('resize', resize); resize();
+
+  const make = (top=false) => ({
+    x: Math.random()*W, y: top ? -8 : Math.random()*H,
+    r: 2.5+Math.random()*3.5, ry: 1+Math.random()*2,
+    spd: 0.28+Math.random()*0.46,
+    drift: Math.random()*Math.PI*2, ds: 0.01+Math.random()*0.015,
+    spin: Math.random()*Math.PI*2, ss: (Math.random()-.5)*0.04,
+    op: 0.36+Math.random()*0.42, hue: 328+Math.random()*38
+  });
+
+  const petals = Array.from({length:18}, () => make());
+
+  (function draw() {
+    cx.clearRect(0,0,W,H);
+    petals.forEach(p => {
+      p.y+=p.spd; p.drift+=p.ds; p.x+=Math.sin(p.drift)*.5; p.spin+=p.ss;
+      if (p.y > H+10) { Object.assign(p, make(true)); p.x = Math.random()*W; }
+      cx.save();
+      cx.translate(p.x, p.y); cx.rotate(p.spin);
+      cx.globalAlpha = p.op;
+      cx.fillStyle   = `hsl(${p.hue},65%,88%)`;
+      cx.strokeStyle = `hsl(${p.hue},42%,76%)`; cx.lineWidth = .5;
+      cx.beginPath(); cx.ellipse(0,0,p.r,p.ry,0,0,Math.PI*2);
+      cx.fill(); cx.stroke(); cx.restore();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
